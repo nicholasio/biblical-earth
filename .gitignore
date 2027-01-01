@@ -1,0 +1,7 @@
+node_modules/
+dist/
+portable/
+__pycache__/
+# Keep the supplied classroom handouts private.
+public/notes/*.pdf
+public/sheets/*.pdf

@@ -1,0 +1,357 @@
+.controls [data-do='city'] {
+  font-weight: 780;
+  letter-spacing: 0.02em;
+  background: var(--green);
+  color: var(--paper);
+}
+.controls [data-do='city'].float:hover {
+  background: #34654f;
+}
+.controls:has([data-do='city']:not([hidden])) .rose {
+  bottom: 226px;
+}
+@media (max-width: 759px) {
+  .controls:has([data-do='city']:not([hidden])) .rose {
+    bottom: 186px;
+  }
+}
+#city {
+  position: absolute;
+  inset: 0;
+  background: #f3dfc3;
+  z-index: 5;
+  isolation: isolate;
+  user-select: none;
+  animation: appear 0.38s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #city {
+    animation: none;
+  }
+}
+#city canvas:focus-visible {
+  outline: none;
+}
+#city::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #fff5dfbb, transparent 21%, transparent 80%, #32281654);
+  pointer-events: none;
+  z-index: 1;
+}
+#city button {
+  font-weight: 630;
+  font-size: 14px;
+  gap: 8px;
+}
+.city-top,
+.city-mode,
+.city-hint,
+.city-zoom,
+.flight-pad,
+.city-menu,
+.city-info,
+.city-help,
+.city-labels {
+  position: absolute;
+  z-index: 2;
+}
+.city-top {
+  display: flex;
+  top: var(--edge);
+  left: var(--edge);
+  right: var(--edge);
+  align-items: flex-start;
+  gap: 18px;
+  pointer-events: none;
+}
+.city-top button,
+.city-label {
+  pointer-events: auto;
+}
+.city-title {
+  color: #253a2b;
+  text-shadow:
+    0 1px 5px #fff6d9,
+    0 0 12px #fff5df;
+}
+.city-title h2 {
+  font-size: 27px;
+  line-height: 1.05;
+}
+.city-title span {
+  font-size: 13px;
+  font-weight: 600;
+}
+.city-top .float,
+.city-zoom button,
+.flight-pad button {
+  height: 43px;
+  min-width: 43px;
+  border-radius: 11px;
+}
+.city-options,
+.city-zoom {
+  display: flex;
+  gap: 10px;
+}
+.city-options {
+  margin-left: auto;
+}
+.city-back,
+[data-camera='sights'] {
+  padding: 0 14px;
+}
+.city-menu,
+.city-help {
+  top: calc(var(--edge) + 54px);
+  right: var(--edge);
+  max-height: calc(100% - var(--edge) * 2 - 60px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  z-index: 4;
+}
+.city-menu {
+  width: 234px;
+  padding: 8px 0;
+}
+.city-menu button {
+  padding: 10px 18px;
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+.city-info,
+.city-help {
+  width: min(330px, 100% - 26px);
+  padding: 18px 21px 19px;
+}
+.city-info {
+  top: calc(var(--edge) + 63px);
+  left: var(--edge);
+  max-height: calc(100% - 184px);
+  overflow: auto;
+  user-select: text;
+}
+#city .round {
+  position: absolute;
+  right: 9px;
+  top: 11px;
+}
+#city [data-camera='labels'][aria-pressed='false'] {
+  color: #978e7d;
+  background: #f3e5c9;
+  text-decoration: line-through;
+}
+.city-info p,
+.city-help p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.city-info h3,
+.city-help h3 {
+  padding-right: 22px;
+}
+.city-mode {
+  bottom: var(--edge);
+  left: var(--edge);
+  display: flex;
+  padding: 5px;
+  border-radius: 13px;
+}
+.city-mode button {
+  height: 37px;
+  padding: 0 16px;
+  border-radius: 9px;
+}
+#city button:not(.city-label):hover {
+  background-color: #efe9da;
+}
+#city .city-mode button[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--green);
+}
+.city-hint {
+  bottom: calc(var(--edge) + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 30px;
+  background: #1e3229d9;
+  color: var(--paper);
+  padding: 10px 18px;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.city-zoom {
+  flex-direction: column;
+  bottom: var(--edge);
+  right: var(--edge);
+}
+.city-zoom div {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 11px;
+}
+.city-zoom div button {
+  border-radius: 0;
+}
+.city-zoom div button + button {
+  border-top: 1px solid var(--line);
+}
+.city-labels {
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#city .city-label {
+  position: absolute;
+  top: -27px;
+  left: 0;
+  border-radius: 7px;
+  display: flex;
+  white-space: nowrap;
+  padding: 5px 10px;
+  color: #2c3226;
+  background: #fff9eae8;
+  box-shadow: 0 1px 7px #4326004d;
+  font-size: 13px;
+  font-weight: 680;
+}
+#city .city-label::before,
+#city .city-label::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  pointer-events: none;
+  top: 100%;
+  background: var(--paper);
+  box-shadow: 0 1px 4px #42260a55;
+}
+#city .city-label::before {
+  height: 27px;
+  width: 1.5px;
+}
+#city .city-label::after {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+  margin: 22px 0 0 -5px;
+  background: var(--clay);
+}
+#city .city-label:first-child,
+#city .city-label:hover {
+  background: var(--green);
+  color: var(--paper);
+}
+.flight-pad {
+  display: none;
+  touch-action: none;
+  left: var(--edge);
+  bottom: calc(var(--edge) + 57px);
+  grid-template-columns: repeat(5, 43px);
+  gap: 5px;
+}
+.flight-pad button {
+  touch-action: none;
+}
+.flight-pad button:active {
+  color: white;
+  background: var(--green) !important;
+}
+[data-camera='move-w'] {
+  grid-column: 2;
+}
+[data-camera='move-a'] {
+  grid-column: 1;
+}
+[data-camera='move-q'] {
+  grid-column: 5;
+}
+[data-camera='move-e'] {
+  grid-row: 1;
+  grid-column: 5;
+}
+[data-camera='move-w'] svg {
+  transform: rotate(-90deg);
+}
+[data-camera='move-s'] svg {
+  transform: rotate(90deg);
+}
+[data-camera='move-e'] svg {
+  transform: rotate(180deg);
+}
+@media (any-pointer: coarse), (max-width: 960px) {
+  .flight-pad {
+    display: grid;
+  }
+  .city-hint {
+    display: none;
+  }
+}
+@media (max-width: 759px) {
+  .city-top {
+    gap: 8px;
+  }
+  .city-options {
+    gap: 6px;
+  }
+  .city-top .float,
+  .city-zoom button {
+    height: 38px;
+    min-width: 38px;
+  }
+  .city-options button span {
+    display: none;
+  }
+  .city-title {
+    position: absolute;
+    top: 50px;
+    left: 0;
+  }
+  .city-title h2 {
+    font-size: 21px;
+  }
+  .city-title span {
+    font-size: 11px;
+  }
+  .city-options [data-camera='sights'] {
+    padding: 0 10px;
+  }
+  .city-info {
+    top: 114px;
+  }
+  .city-menu,
+  .city-help {
+    top: 60px;
+  }
+  .city-mode button {
+    padding: 0 11px;
+    height: 33px;
+  }
+  #city .city-label {
+    font-size: 11px;
+    padding: 4px 7px;
+  }
+}
+@media (max-height: 480px) {
+  .city-hint,
+  .city-title {
+    display: none;
+  }
+  .city-info {
+    top: 60px;
+    max-height: calc(100% - 128px);
+  }
+}
