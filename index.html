@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="theme-color" content="#faf9f1"/>
+  <title>Biblical Earth · Interactive Atlas</title>
+  <link rel="icon" href="/biblical-earth/mark.svg" type="image/svg+xml"/>
+  <link rel="preload" href="/biblical-earth/overview.webp" as="image"/>
+  <link rel="preload" href="/biblical-earth/art/jerusalem.webp" as="image"/>
+  <script type="module" crossorigin src="/biblical-earth/assets/index-C7Y0Gnoj.js"></script>
+  <link rel="stylesheet" crossorigin href="/biblical-earth/assets/index-CU_74p2b.css">
+</head>
+<body>
+  <header>
+    <button class="brand" data-do="home"><img src="/biblical-earth/mark.svg" alt="" width="46" height="46">Biblical Earth</button>
+    <nav aria-label="Atlas">
+      <button data-do="explore"><i data-i="map"></i>Explore</button>
+      <button data-do="study"><i data-i="book"></i>Study Guide</button>
+      <button data-do="saved"><i data-i="bookmark"></i>Saved<span id="save-count"></span></button>
+    </nav>
+    <div class="tools">
+      <div id="search-box"><i data-i="search"></i><input type="search" aria-label="Search places and regions" placeholder="Search places, regions..." autocomplete="off" spellcheck="false" aria-controls="results"/><kbd>/</kbd><button data-do="endsearch" aria-label="Close search"><i data-i="x"></i></button></div>
+      <button data-do="search" aria-label="Search"><i data-i="search"></i></button>
+      <button data-do="help" class="help" title="About this atlas" aria-label="About this atlas"><i data-i="help"></i></button>
+    </div>
+  </header>
+  <main>
+    <canvas tabindex="0" aria-label="Interactive terrain map of biblical Israel. Drag or use arrow keys to pan, plus or minus to zoom. Search to select any site."></canvas>
+    <div class="map-tools">
+      <button class="float" data-do="regions"><i data-i="regions"></i>Regions<i data-i="down"></i></button>
+      <button class="float" data-do="layers"><i data-i="layers"></i>Layers<i data-i="down"></i></button>
+    </div>
+    <aside id="panel" class="float" aria-label="Atlas details" hidden></aside>
+    <div id="popup" class="float" hidden></div>
+    <div id="tooltip" role="tooltip" hidden></div>
+    <section id="legend" class="float" aria-label="Map legend">
+      <button data-do="legend" data-id="places"><span class="dot"></span>Cities</button>
+      <button data-do="legend" data-id="mountains"><i data-i="mountain"></i>Mountains</button>
+      <button data-do="legend" data-id="routes"><span class="dashed"></span>Ancient routes</button>
+      <button data-do="legend" data-id="water"><i data-i="waves"></i>Waterways</button>
+    </section>
+    <section class="controls" aria-label="Map controls">
+      <button data-do="reset" class="rose" title="Reset map view" aria-label="Reset map view"><img src="/biblical-earth/compass.svg" alt=""/></button>
+      <button class="float" data-do="city" title="Explore Jerusalem in 3D" aria-label="Explore Jerusalem in 3D" hidden>3D</button>
+      <button class="float" data-do="fit" title="Fit map to view" aria-label="Fit map to view"><i data-i="fit"></i></button>
+      <div class="float zoom"><button data-do="plus" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button><button data-do="minus" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button></div>
+    </section>
+    <div id="scale"></div>
+    <section id="city" aria-label="Jerusalem in 3D" hidden></section>
+  </main>
+  <section id="results" class="float" aria-label="Search results" hidden></section>
+  <dialog><div id="modal"></div></dialog>
+</body>
+</html>
